@@ -1,0 +1,21 @@
+{
+  "channel": "feedback",
+  "version": "1.0.0",
+  "layoutVersion": "feedback-layout-1",
+  "fontBasePx": 16,
+  "css": "feedback.css",
+  "title": "反馈台基线样式",
+  "notes": "静态反馈台现有样式（与 frontend/public/desk/desk.css 一致）。",
+  "train": null,
+  "seedActive": true,
+  "contract": {
+    "requiredSelectors": ["#status", "#form", "#message", "#result", "#prediction", "#example", "#review", "#label", "#items"],
+    "fields": ["message", "reviewLabel"],
+    "focusOrder": ["message", "reviewLabel"],
+    "actions": [
+      {"action": "predict", "hook": "[data-action=\"predict\"]", "label": "预测主题", "visualOrder": 0},
+      {"action": "review", "hook": "[data-action=\"review\"]", "label": "保存复核", "visualOrder": 1}
+    ],
+    "actionOrder": ["predict", "review"]
+  }
+}

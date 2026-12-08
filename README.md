@@ -79,3 +79,23 @@ npm run dev
 ## 工作台使用
 
 分类器在本机用带标签的反馈样本构建 TF-IDF 向量，按余弦相似度寻找邻近样本。样本不足或类别分数接近时转人工复核，复核记录会进入后续预测。无需模型密钥。
+
+## 样式独立交付与合同登记交接（新增）
+
+在既有 FastAPI 进程内新增 `app/delivery/` 子系统，为**静态反馈台**（渠道 `feedback`）与**合同列表/登记工作台**（渠道 `contract`）提供各自可独立发布、回滚并做布局兼容检查的版本化样式交付，以及题目要求的甲/乙布局交接、响应丢失回退、登记详情/操作日志回读与发布席核销全链路。
+
+- 集成服务启动后直接访问：
+  - 门户 `http://127.0.0.1:8000/`
+  - 静态反馈台 `http://127.0.0.1:8000/feedback/`（原 `/desk/` 也已接入版本化样式）
+  - 合同列表/登记工作台 `http://127.0.0.1:8000/contracts/`
+  - 发布席/回退核销台 `http://127.0.0.1:8000/release/`
+- 一键真视口复验（390×844 与 1280×800，Playwright + Chromium，89+ 断言、31 张截图）：
+
+  ```bash
+  bash scripts/verify.sh
+  ```
+
+  报告见 `verification/reports/verification-report.md`（当前 90 项断言全部通过，含 390×844 / 1280×800 截图 31 张）。无 root 的 arm64 环境先执行 `bash scripts/setup-chrome-libs.sh`。
+- 发布 CLI：`bash scripts/style-release.sh channels|compat <ch> <from> <to>|publish <ch> <ver> [--confirm-layout]|rollback <ch> [ver]`。
+- 完整设计、状态机、责任归属与证据索引见 **[DELIVERY.md](./DELIVERY.md)**。
+

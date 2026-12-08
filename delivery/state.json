@@ -1,0 +1,113 @@
+{
+  "stateVersion": 1,
+  "createdAt": "2026-12-08T22:15:42",
+  "seq": {
+    "draft": 0,
+    "registration": 0,
+    "log": 0,
+    "writeoff": 0,
+    "handover": 0,
+    "grant": 0
+  },
+  "registry": {
+    "channels": {
+      "feedback": {
+        "active": "1.0.0",
+        "previous": null,
+        "history": [
+          {
+            "action": "seed",
+            "version": "1.0.0",
+            "at": "2026-12-08T22:15:42",
+            "actor": "release-system",
+            "note": "仓库内置初始可服务版本"
+          }
+        ]
+      },
+      "contract": {
+        "active": "1.0.0",
+        "previous": null,
+        "history": [
+          {
+            "action": "seed",
+            "version": "1.0.0",
+            "at": "2026-12-08T22:15:42",
+            "actor": "release-system",
+            "note": "仓库内置初始可服务版本"
+          }
+        ]
+      }
+    }
+  },
+  "tokens": {
+    "common-font": {
+      "name": "公共字号令牌",
+      "retention": "latest-only",
+      "active": "1.0.0",
+      "servable": {
+        "1.0.0": true,
+        "1.1.0": true
+      },
+      "history": [
+        {
+          "action": "seed",
+          "version": "1.0.0",
+          "at": "2026-12-08T22:15:42",
+          "note": "公共字号 16px 令牌初始版本"
+        }
+      ]
+    }
+  },
+  "contracts": [
+    {
+      "id": "C-1001",
+      "name": "智慧城市运维服务合同",
+      "signatories": "市城市科技局 / 云启科技有限公司",
+      "signDate": "2026-11-20",
+      "amount": 1280000,
+      "manager": "周岚",
+      "status": "已登记",
+      "regNo": "CONT-0007"
+    },
+    {
+      "id": "C-1002",
+      "name": "数据平台二期采购合同",
+      "signatories": "华信数据集团 / 数衡软件股份有限公司",
+      "signDate": "2026-12-02",
+      "amount": 3560000,
+      "manager": "陈默",
+      "status": "待确认",
+      "regNo": "CONT-0012"
+    },
+    {
+      "id": "C-1003",
+      "name": "临江办公楼物业服务合同",
+      "signatories": "临江置业有限公司 / 安和物业服务有限公司",
+      "signDate": "2026-12-05",
+      "amount": 486000,
+      "manager": "林莎",
+      "status": "草稿",
+      "regNo": null
+    },
+    {
+      "id": "C-1004",
+      "name": "跨区域专线网络服务合同",
+      "signatories": "北方通信管理处 / 联线网络有限公司",
+      "signDate": "2026-12-06",
+      "amount": 720000,
+      "manager": "赵珩",
+      "status": "草稿",
+      "regNo": null
+    }
+  ],
+  "drafts": {},
+  "registrations": [],
+  "logs": [],
+  "pendingLogs": [],
+  "writeoffs": [],
+  "events": [],
+  "faults": {
+    "dropSubmitResponse": false,
+    "delayLog": false
+  }
+}

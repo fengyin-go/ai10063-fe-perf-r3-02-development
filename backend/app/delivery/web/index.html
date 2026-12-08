@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>样式独立交付 · 双入口门户</title>
+<link rel="stylesheet" href="/portal.css">
+</head>
+<body>
+<main class="portal">
+  <header>
+    <h1>两处入口的独立样式交付与合同登记交接</h1>
+    <p>反馈台与合同列表拥有各自的版本化样式渠道，可独立发布、回滚并做布局兼容检查；合同登记服务按草稿实际获准的布局版本受理。</p>
+  </header>
+
+  <section class="cards">
+    <a class="entry feedback" href="/feedback/">
+      <div class="kicker">ENTRY A · 静态反馈台</div>
+      <h2>静态反馈台</h2>
+      <p>390×844 直开入口。直达时只请求 feedback 渠道自己的样式资源，功能与既有 <code>/desk/</code> 反馈台一致（/api/triage）。</p>
+      <div class="meta" id="fb-meta">样式渠道：<span class="badge">加载中…</span></div>
+    </a>
+
+    <a class="entry contract" href="/contracts/">
+      <div class="kicker">ENTRY B · 合同列表</div>
+      <h2>合同列表 / 登记工作台</h2>
+      <p>合同列表与带布局版本的待签表单。旧布局（取消在左）与新布局（取消/提交确认互换）均由 contract 渠道样式包驱动。</p>
+      <div class="meta" id="ct-meta">样式渠道：<span class="badge blue">加载中…</span></div>
+    </a>
+
+    <a class="entry release" href="/release/">
+      <div class="kicker">RELEASE SEAT · 发布席</div>
+      <h2>发布 / 回滚 / 核销台</h2>
+      <p>按渠道发布与回滚、兼容检查、公共字号列车、演练故障（响应丢失/日志延迟）、回退确认与草稿核销。</p>
+      <div class="meta"><span class="badge amber">独立发布 · 可回滚 · 可核销</span></div>
+    </a>
+
+    <a class="entry" href="/desk/">
+      <div class="kicker">LEGACY · 既有静态反馈台</div>
+      <h2>原 /desk/ 反馈台</h2>
+      <p>仓库内既有 <code>frontend/public/desk</code>，已接入同一 feedback 渠道的版本化样式引导。</p>
+      <div class="meta"><span class="badge">原页面 · 新交付</span></div>
+    </a>
+  </section>
+
+  <section class="notes">
+    <h3>交付与责任约定（摘要）</h3>
+    <ul>
+      <li>两个渠道的样式包不可变、按版本寻址；发布指针与回滚历史相互独立，<b>任一入口发布/回滚都不会请求或改变对方专属样式</b>。</li>
+      <li>公共字号更新以列车 <code>common-font-18</code> 同时发布到两个渠道的新版本；各包自包含字号令牌快照，页面运行时不跨渠道取样式。</li>
+      <li>旧窗口保留浏览器内已加载样式与填表状态，<b>该窗口/该端继续对自己的在办字段状态负责</b>，直到登记完成；也可把未提交草稿迁移到兼容新布局，迁移后由接手端负责，并先核对字段。</li>
+      <li>合同登记服务只受理“草稿当前实际获准的布局版本 + 有效一次确认许可”；受理记录不可变，操作日志仅追加，延迟到达不改变已确认提交人。</li>
+    </ul>
+  </section>
+</main>
+<script type="module">
+  try {
+    const r = await fetch('/api/delivery/channels').then((x) => x.json());
+    for (const [id, el] of [['feedback', document.getElementById('fb-meta')], ['contract', document.getElementById('ct-meta')]]) {
+      const ch = r.channels.find((c) => c.channel === id);
+      el.innerHTML = `样式渠道：<span class="badge ${id === 'contract' ? 'blue' : ''}">${ch.active.version} · ${ch.active.layoutVersion} · ${ch.active.fontBasePx}px</span>`;
+    }
+  } catch (e) { /* 门户静态展示，接口不可用时不阻塞 */ }
+</script>
+</body>
+</html>

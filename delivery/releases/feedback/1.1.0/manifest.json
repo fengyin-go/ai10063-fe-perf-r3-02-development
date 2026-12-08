@@ -1,0 +1,20 @@
+{
+  "channel": "feedback",
+  "version": "1.1.0",
+  "layoutVersion": "feedback-layout-1",
+  "fontBasePx": 18,
+  "css": "feedback.css",
+  "title": "反馈台 · 公共字号更新",
+  "notes": "公共字号列车 common-font-18：基准字号 16px -> 18px，布局钩子与焦点序列不变。",
+  "train": "common-font-18",
+  "contract": {
+    "requiredSelectors": ["#status", "#form", "#message", "#result", "#prediction", "#example", "#review", "#label", "#items"],
+    "fields": ["message", "reviewLabel"],
+    "focusOrder": ["message", "reviewLabel"],
+    "actions": [
+      {"action": "predict", "hook": "[data-action=\"predict\"]", "label": "预测主题", "visualOrder": 0},
+      {"action": "review", "hook": "[data-action=\"review\"]", "label": "保存复核", "visualOrder": 1}
+    ],
+    "actionOrder": ["predict", "review"]
+  }
+}

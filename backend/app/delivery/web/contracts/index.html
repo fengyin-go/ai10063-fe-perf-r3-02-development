@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>合同列表 · 合同登记工作台</title>
+<!-- 版本化 contract 渠道样式由 /shared/delivery.js 注入；HTML 不硬编码任何样式表链接。 -->
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">合同登记工作台<small>合同列表入口 · 样式渠道 contract</small></div>
+  <nav>
+    <a href="/feedback/" data-nav="feedback">静态反馈台</a>
+    <a href="/release/" data-nav="release">发布席 / 核销台</a>
+  </nav>
+</header>
+
+<div class="style-ribbon" id="style-ribbon">
+  <span>本窗口样式：<strong id="ribbon-channel">contract</strong></span>
+  <span class="badge" id="style-version-badge">加载中…</span>
+  <span class="badge layout-old" id="layout-badge">布局…</span>
+  <span id="style-font"></span>
+  <span class="muted" id="style-css"></span>
+</div>
+
+<div id="authority-banner" class="authority-banner" role="status" aria-live="polite"></div>
+
+<main class="workspace">
+  <section class="card" aria-label="合同列表">
+    <h2>合同列表 <span class="count" id="contract-count"></span></h2>
+    <table class="contract-table">
+      <thead>
+        <tr>
+          <th>合同</th><th class="col-party">签署方</th><th class="col-date">日期</th><th>状态</th><th>操作</th>
+        </tr>
+      </thead>
+      <tbody id="contract-list"></tbody>
+    </table>
+    <div class="toolbar-row">
+      <button type="button" class="btn btn-primary btn-sm" data-action="new-draft" id="new-draft-btn">
+        新建待签草稿（甲 · 锁定旧布局 1.0.0）
+      </button>
+      <button type="button" class="btn btn-ghost btn-sm" data-action="reload-drafts">刷新草稿队列</button>
+    </div>
+    <div id="draft-queue" style="margin-top:12px"></div>
+  </section>
+
+  <section class="card" aria-label="合同登记表单">
+    <h2>待签合同登记 <span class="count" id="draft-id-label"></span></h2>
+    <p class="draft-meta" id="draft-context">尚未打开草稿：可从左侧合同行进入，或新建甲的旧布局草稿。</p>
+
+    <div id="alerts" aria-live="polite"></div>
+
+    <form id="register-form" novalidate>
+      <div class="form-grid">
+        <div class="field" data-field-wrap="contractName">
+          <label for="f-contractName">合同名称<span class="req">*</span></label>
+          <input id="f-contractName" data-field="contractName" type="text" maxlength="60" autocomplete="off" placeholder="例如：智慧城市运维服务合同">
+          <span class="field-error" data-error="contractName">请填写合同名称</span>
+        </div>
+        <div class="field" data-field-wrap="signatories">
+          <label for="f-signatories">签署方<span class="req">*</span></label>
+          <input id="f-signatories" data-field="signatories" type="text" maxlength="120" autocomplete="off" placeholder="甲方 / 乙方">
+          <span class="field-error" data-error="signatories">请填写签署方</span>
+        </div>
+        <div class="field" data-field-wrap="signDate">
+          <label for="f-signDate">签署日期<span class="req">*</span></label>
+          <input id="f-signDate" data-field="signDate" type="date">
+          <span class="field-error" data-error="signDate">请选择签署日期</span>
+        </div>
+        <div class="field" data-field-wrap="amount">
+          <label for="f-amount">合同金额（元）</label>
+          <input id="f-amount" data-field="amount" type="number" min="0" step="1" placeholder="可选">
+          <span class="field-error" data-error="amount"></span>
+        </div>
+        <div class="field" data-field-wrap="manager">
+          <label for="f-manager">负责人<span class="req">*</span></label>
+          <input id="f-manager" data-field="manager" type="text" maxlength="30" autocomplete="off" placeholder="登记负责人">
+          <span class="field-error" data-error="manager">请填写负责人</span>
+        </div>
+        <div class="field full" data-field-wrap="notes">
+          <label for="f-notes">附注</label>
+          <textarea id="f-notes" data-field="notes" maxlength="500" placeholder="补充说明（可选）"></textarea>
+        </div>
+      </div>
+
+      <p class="focus-trail" id="focus-trail">焦点序列：尚未记录</p>
+
+      <div class="verify-box" id="verify-box" hidden>
+        <h3>迁移字段核对 —— 乙按新版布局接手</h3>
+        <p class="muted" id="verify-hint" style="margin:0 0 8px;font-size:13px"></p>
+        <ul class="verify-list" id="verify-list"></ul>
+        <div class="toolbar-row">
+          <button type="button" class="btn btn-secondary btn-sm" data-action="verify-migration" id="verify-btn">
+            完成核对并领取乙的确认许可
+          </button>
+        </div>
+      </div>
+
+      <div class="reg-card" id="registration-card" hidden>
+        <h3>登记受理回执（登记详情）</h3>
+        <dl id="registration-detail"></dl>
+      </div>
+
+      <p class="save-state" id="save-state" style="margin:12px 0 0;font-size:12px;color:var(--muted)"></p>
+
+      <div class="form-actions" id="form-actions">
+        <button type="button" class="btn btn-secondary" data-action="cancel" id="cancel-btn">取消</button>
+        <button type="submit" class="btn btn-primary" data-action="submit-confirm" id="submit-btn">提交确认</button>
+      </div>
+    </form>
+
+    <div class="toolbar-row" id="workflow-actions">
+      <button type="button" class="btn btn-secondary btn-sm" data-action="request-handover" id="request-handover-btn" hidden>
+        乙：向甲发起交接（保留甲的原签权）
+      </button>
+      <button type="button" class="btn btn-secondary btn-sm" data-action="takeover" id="takeover-btn" hidden>
+        乙：升级到新布局并接手（作废旧许可）
+      </button>
+      <button type="button" class="btn btn-ghost btn-sm" data-action="lookup-registration">查回受理编号</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-action="refresh-draft">刷新草稿状态</button>
+      <a class="btn btn-ghost btn-sm" id="goto-writeoff" href="/release/">前往回退确认 / 核销台</a>
+    </div>
+  </section>
+</main>
+
+<dialog class="modal" id="cancel-dialog" aria-labelledby="cancel-title">
+  <div class="modal-body">
+    <h3 id="cancel-title">取消按钮已命中</h3>
+    <p class="muted">点击坐标中心命中的是 <code>[data-action="cancel"]</code>（取消），不是“提交确认”。草稿字段与焦点序列已自动保存，可继续填写。</p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-secondary" data-action="cancel-resume">继续填写</button>
+      <button type="button" class="btn btn-danger" data-action="cancel-discard">放弃并关闭弹窗</button>
+    </div>
+  </div>
+</dialog>
+
+<script type="module" src="/shared/delivery.js"></script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

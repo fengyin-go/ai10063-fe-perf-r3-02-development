@@ -1,0 +1,14 @@
+{
+  "name": "style-delivery-verification",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "390x844 / 1280x800 真实视口验证：双入口样式独立发布回滚、兼容检查、甲乙交接与登记核销全链路",
+  "scripts": {
+    "verify": "node run.mjs",
+    "serve": "node run.mjs --serve-only"
+  },
+  "dependencies": {
+    "playwright": "1.49.1"
+  }
+}

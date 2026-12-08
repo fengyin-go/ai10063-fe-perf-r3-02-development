@@ -1,0 +1,21 @@
+{
+  "channel": "contract",
+  "version": "2.0.0",
+  "layoutVersion": "contract-layout-2",
+  "fontBasePx": 18,
+  "css": "contract.css",
+  "title": "合同列表 · 新布局（提交确认在左 / 取消在右，位置互换）",
+  "notes": "新版把“取消”和“提交确认”的视觉位置互换；data-action 钩子、字段名、焦点序列不变。旧布局的一次确认许可不得在本布局直接写入，须交接升级并核对迁入字段后重新获权。",
+  "train": "common-font-18",
+  "layoutChangeFrom": "contract-layout-1",
+  "contract": {
+    "requiredSelectors": ["#contract-list", "#register-form", "#draft-context", "#authority-banner", "#registration-card"],
+    "fields": ["contractName", "signatories", "signDate", "amount", "manager", "notes"],
+    "focusOrder": ["contractName", "signatories", "signDate", "amount", "manager", "notes"],
+    "actions": [
+      {"action": "submit-confirm", "hook": "[data-action=\"submit-confirm\"]", "label": "提交确认", "visualOrder": 0},
+      {"action": "cancel", "hook": "[data-action=\"cancel\"]", "label": "取消", "visualOrder": 1}
+    ],
+    "actionOrder": ["submit-confirm", "cancel"]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "channel": "contract",
+  "version": "1.0.0",
+  "layoutVersion": "contract-layout-1",
+  "fontBasePx": 16,
+  "css": "contract.css",
+  "title": "合同列表 · 旧布局（取消在左 / 提交确认在右）",
+  "notes": "甲在旧窗中打开待签表单时锁定的布局版本；字段与焦点序列按此契约保存。",
+  "train": null,
+  "seedActive": true,
+  "contract": {
+    "requiredSelectors": ["#contract-list", "#register-form", "#draft-context", "#authority-banner", "#registration-card"],
+    "fields": ["contractName", "signatories", "signDate", "amount", "manager", "notes"],
+    "focusOrder": ["contractName", "signatories", "signDate", "amount", "manager", "notes"],
+    "actions": [
+      {"action": "cancel", "hook": "[data-action=\"cancel\"]", "label": "取消", "visualOrder": 0},
+      {"action": "submit-confirm", "hook": "[data-action=\"submit-confirm\"]", "label": "提交确认", "visualOrder": 1}
+    ],
+    "actionOrder": ["cancel", "submit-confirm"]
+  }
+}

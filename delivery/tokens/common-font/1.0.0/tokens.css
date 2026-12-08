@@ -1,0 +1,9 @@
+/* 公共字号令牌 common-font@1.0.0（旧）。
+ * 发布 common-font-18 列车后，保留策略 latest-only 将本版本标记为 servable=false，
+ * 令牌服务对其返回 410；已打开的旧窗口继续使用浏览器内已加载的入口样式，不受影响。
+ */
+:root {
+  --font-base: 16px;
+  --font-scale: 1;
+  --common-font-build: "common-font-1.0.0";
+}

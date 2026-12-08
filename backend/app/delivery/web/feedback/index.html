@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#166554">
+<title>静态反馈台 · 样式独立交付</title>
+<!-- 仅由 /shared/delivery.js 注入 feedback 渠道的版本化样式；本页不引用 contract 或任何其它 CSS。 -->
+<style>
+  /* 页面级徽标兜底（版本化样式包 1.0.0 未含该徽标规则时使用，不产生网络请求） */
+  .style-build-badge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;color:#0f4a3e;
+    background:#dcefe9;border:1px solid #9fc8bd;border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:middle;}
+  .style-meta{font-size:12px;color:#4d6367;margin:6px 0 0;word-break:break-all;}
+  .style-meta code{background:#eef2ef;padding:1px 5px;border-radius:4px;}
+  .entry-switch{display:inline-flex;gap:10px;align-items:center;}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="entry-switch">
+      <a href="/contracts/" data-nav="contracts">前往合同列表 →</a>
+      <a href="/release/" data-nav="release">发布席</a>
+    </div>
+    <h1>静态反馈台<span class="style-build-badge" id="style-badge">样式加载中…</span></h1>
+    <p>输入一条反馈，核对相近样本，复核后用于后续分类。本页直开时只加载反馈台自己的版本化样式。</p>
+    <p class="style-meta" id="style-meta"></p>
+  </header>
+
+  <output id="status" aria-live="polite"></output>
+
+  <section>
+    <h2>分析反馈</h2>
+    <form id="form">
+      <label>用户原文
+        <textarea id="message" minlength="2" maxlength="1500" required
+          placeholder="例如：登录页面收不到验证码"></textarea>
+      </label>
+      <div class="controls">
+        <button type="submit" data-action="predict">预测主题</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="result" hidden>
+    <h2>本条判断</h2>
+    <p id="prediction"></p>
+    <p id="example"></p>
+    <form id="review">
+      <label>人工确认的主题
+        <select id="label"></select>
+      </label>
+      <div class="controls">
+        <button type="submit" data-action="review" class="secondary">保存复核</button>
+      </div>
+    </form>
+  </section>
+
+  <section>
+    <h2>近期反馈</h2>
+    <div id="items"></div>
+  </section>
+</main>
+
+<script type="module" src="/shared/delivery.js"></script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>发布席 · 独立发布 / 回滚 / 回退核销</title>
+<link rel="stylesheet" href="./console.css">
+</head>
+<body>
+<header class="top">
+  <h1>发布席控制台</h1>
+  <span class="muted" style="color:#9fb6d4;font-size:12px">样式独立发布 · 兼容检查 · 回滚 · 回退确认核销 · 演练故障</span>
+  <nav>
+    <a href="/feedback/">反馈台</a>
+    <a href="/contracts/">合同列表</a>
+    <a href="/">门户</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div id="console-alert" class="alert alert-info" hidden></div>
+
+  <section class="card">
+    <h2>一、两个入口的样式渠道（独立发布 / 回滚）</h2>
+    <div class="grid-2" id="channel-cards">加载中…</div>
+  </section>
+
+  <section class="grid-2">
+    <section class="card">
+      <h2>二、兼容检查</h2>
+      <div class="row">
+        <label>渠道
+          <select id="compat-channel">
+            <option value="feedback">feedback（反馈台）</option>
+            <option value="contract" selected>contract（合同列表）</option>
+          </select>
+        </label>
+        <label>从 <input type="text" id="compat-from" value="1.0.0" style="width:90px"></label>
+        <label>到 <input type="text" id="compat-to" value="2.0.0" style="width:90px"></label>
+        <button class="btn btn-primary" data-action="compat-check">运行兼容检查</button>
+      </div>
+      <div id="compat-report"><p class="muted">选择两个版本后运行；布局换位会判定为 layout-changed 并给出签权迁移建议。</p></div>
+    </section>
+
+    <section class="card">
+      <h2>三、公共字号列车（common-font-18）</h2>
+      <p class="muted" style="margin:0 0 8px">一次公共字号更新同时影响两个入口；入口样式包自包含令牌快照，运行时不取对方样式。令牌按 latest-only 保留单一可服务版本。</p>
+      <div id="train-view">加载中…</div>
+      <div class="row">
+        <button class="btn btn-warn" data-action="activate-train">激活 common-font@1.1.0 并下线旧令牌</button>
+        <a class="btn btn-secondary" id="token-old-link" href="/api/delivery/tokens/common-font/1.0.0/tokens.css" target="_blank">查看旧令牌资源</a>
+        <a class="btn btn-secondary" href="/api/delivery/tokens/common-font/1.1.0/tokens.css" target="_blank">查看新令牌资源</a>
+      </div>
+    </section>
+  </section>
+
+  <section class="card">
+    <h2>四、演练故障与状态</h2>
+    <div class="row">
+      <label><input type="checkbox" id="fault-delay-log"> 延迟操作日志（受理即时入详情，日志延后投递）</label>
+      <button class="btn btn-secondary btn-sm" data-action="set-faults">应用故障开关</button>
+      <button class="btn btn-ok btn-sm" data-action="release-logs">释放延迟日志</button>
+      <button class="btn btn-danger btn-sm" data-action="reset-all">重置全部交付状态</button>
+      <span id="drill-state" class="badge gray"></span>
+    </div>
+    <p class="muted" style="font-size:12px;margin:6px 0 0">
+      “乙提交后失去响应 / 请求未到达”由验证脚本在浏览器网络层注入（<code>route.fetch()+abort</code> 表示已到达服务但响应丢失；
+      直接 <code>route.abort</code> 表示请求未到达）。服务端侧仅延迟日志，保证登记详情先于日志可读。
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>五、草稿队列与办理端</h2>
+    <div style="overflow:auto"><table>
+      <thead><tr><th>草稿</th><th>标题</th><th>状态</th><th>当前获准端</th><th>受理</th><th>核销</th><th>打开窗口</th></tr></thead>
+      <tbody id="draft-rows"><tr><td colspan="7" class="muted">加载中…</td></tr></tbody>
+    </table></div>
+  </section>
+
+  <section class="card" id="writeoff-panel">
+    <h2>六、回退确认与核销（发布席）</h2>
+    <div class="row">
+      <label>选择草稿
+        <select id="wo-draft-select" style="min-width:260px"></select>
+      </label>
+      <button class="btn btn-secondary btn-sm" data-action="wo-refresh">刷新</button>
+    </div>
+    <div id="wo-body"><p class="muted">从上方草稿队列选择一张草稿；也可用 <code>/release/?draft=D-0001</code> 直达。</p></div>
+  </section>
+
+  <section class="card">
+    <h2>七、操作事件流（最近）</h2>
+    <div class="history" id="event-stream"></div>
+  </section>
+</main>
+
+<div class="flash" id="flash"></div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
